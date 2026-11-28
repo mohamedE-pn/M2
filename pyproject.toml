@@ -4,4 +4,4 @@ version = "1.0.0"
 requires-python = ">=3.9"
 
 [tool.vercel]
-entrypoint = "api.[...slug]:handler"
+entrypoint = "index:handler"
