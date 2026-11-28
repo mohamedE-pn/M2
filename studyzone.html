@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3A49BA">
+<title>StudyZone | ستادي زون</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233A49BA'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='Arial'>SZ</text></svg>">
+<style>
+:root{--p:#3A49BA;--pd:#2A3794;--bg:#F4F5FC;--card:#fff;--tx:#1D2140;--mu:#60647F;--ok:#1E9E5A;--bad:#D64545;--warn:#E08A00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+button{font-family:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+header{background:var(--p);color:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:13px}
+nav{max-width:1100px;margin:auto;display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto}
+nav button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:7px 15px;white-space:nowrap;font-size:14px}
+nav button.on{background:#fff;color:var(--p);font-weight:700}
+main{max-width:1000px;margin:auto;padding:24px 18px 60px}
+h2{margin:0 0 6px;font-size:24px}
+h3{margin:0 0 8px;font-size:17px}
+.sub{color:var(--mu);margin:0 0 20px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.05);margin-bottom:16px}
+.card p{margin:0;color:var(--mu);font-size:14px}
+.ic{font-size:28px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:9px 18px;font-weight:700;font-size:14px;margin-top:8px}
+.btn:hover:not(:disabled){background:var(--pd)}
+.btn.alt{background:#E6E8F8;color:var(--p)}
+.btn.warn{background:var(--warn)}
+.hero{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:20px;padding:26px;margin-bottom:20px}
+.hero h2{color:#fff;font-size:26px}
+.hero p{opacity:.92;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--p)}
+.stat span{font-size:13px;color:var(--mu)}
+.bar2{height:8px;background:#E2E5F5;border-radius:999px;overflow:hidden;margin-top:6px}
+.bar2 i{display:block;height:100%;background:var(--ok)}
+.q{background:var(--card);border-radius:16px;padding:22px;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:right;background:#F7F8FD;border:2px solid #E2E5F5;border-radius:12px;padding:11px 14px;margin:8px 0;font-size:15px;color:var(--tx)}
+.opt:hover:not(:disabled){border-color:var(--p)}
+.opt.right{background:#E5F6EC;border-color:var(--ok)}
+.opt.wrong{background:#FBE8E8;border-color:var(--bad)}
+.fb{font-weight:700;margin-top:6px;min-height:1.5em}
+.video{background:#1D2140;color:#fff;border-radius:14px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;margin-bottom:14px;text-align:center;padding:10px}
+.video .play{font-size:40px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0}
+.tree .node{background:#EEF0FB;color:var(--p);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px}
+.tree .node.root{background:var(--p);color:#fff}
+.tree .kids{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;background:#F7F8FD;border-radius:12px;padding:10px 14px;margin:6px 0;position:relative;padding-inline-start:40px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:10px;background:var(--p);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;font-size:12px;line-height:22px}
+.chat{background:var(--card);border-radius:16px;height:420px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;white-space:pre-line}
+.msg.me{align-self:flex-start;background:var(--p);color:#fff;border-bottom-right-radius:4px}
+.msg.zk{align-self:flex-end;background:#EEF0FB;border-bottom-left-radius:4px}
+.msg .tools{margin-top:6px;display:flex;gap:6px}
+.msg .tools button{font-size:12px;padding:3px 10px;border:0;border-radius:8px;background:#fff;color:var(--p)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.inp{flex:1;padding:11px 14px;border:2px solid #DDE0F2;border-radius:12px;font-size:15px;font-family:inherit;background:#fff;min-width:140px}
+.lock{background:#FFF6E5;border:2px dashed var(--warn);border-radius:14px;padding:16px;text-align:center}
+.lbl{font-size:14px;color:var(--mu);margin-top:10px;display:block}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 10px}
+.hide{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">StudyZone | ستادي زون</div>
+    <div class="chips">
+      <span class="chip">🔥 <span id="streak">0</span> يوم</span>
+      <span class="chip">⭐ <span id="pts">0</span> نقطة</span>
+    </div>
+  </div>
+  <nav id="nav">
+    <button data-tab="home" class="on">الرئيسية</button>
+    <button data-tab="lessons">الدروس</button>
+    <button data-tab="teachers">فيديوهات المدرسين</button>
+    <button data-tab="bank">بنك الأسئلة</button>
+    <button data-tab="zaki">زكي</button>
+    <button data-tab="progress">تقدمي</button>
+    <button data-tab="placement">تحديد المستوى</button>
+    <button data-tab="schedule">جدول المذاكرة</button>
+    <button data-tab="admin">الإدارة</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="tab-home">
+    <div class="hero">
+      <h2>أهلاً بيك في StudyZone 👋</h2>
+      <p>دروس فيديو مع أسئلة داخل الفيديو، وزكي يشرحلك خطوة بخطوة، وتقدمك بيتتبع يوم بيوم.</p>
+      <button class="btn alt" data-go="lessons">ابدأ الدروس</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>260K+</b><span>طالب</span></div>
+      <div class="stat"><b>300K+</b><span>فيديو شرح</span></div>
+      <div class="stat"><b>1.5M+</b><span>سؤال</span></div>
+      <div class="stat"><b>85K+</b><span>اختبار</span></div>
+    </div>
+    <div class="card">
+      <h3>أسئلة اليوم المجانية</h3>
+      <p id="dailyInfo"></p>
+      <div class="bar2"><i id="dailyBar" style="width:0"></i></div>
+      <button class="btn" data-go="bank">حل أسئلة اليوم</button>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ic">🎬</div><h3>الدروس</h3><p>شروحات بأسئلة داخل الفيديو.</p></div>
+      <div class="card"><div class="ic">🤖</div><h3>زكي</h3><p>شرح خطوة بخطوة وخرائط ذهنية.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>تقدمي</h3><p>سلسلة الأيام ونقاط الضعف في كل مادة.</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>تحديد المستوى</h3><p>اختبار قصير يحدد أنهي مستوى تبدأ منه.</p></div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section id="tab-lessons" class="hide">
+    <h2>الدروس</h2>
+    <p class="sub">اختار المادة، وبعدين الدرس</p>
+    <div class="row" id="subjectPills"></div>
+    <div id="lessonList" class="grid" style="margin-top:14px"></div>
+    <div id="lessonView" class="hide" style="margin-top:20px"></div>
+  </section>
+
+  <!-- TEACHERS (live from API) -->
+  <section id="tab-teachers" class="hide">
+    <h2>فيديوهات المدرسين</h2>
+    <p class="sub" id="apiStatus">بيتحمّل من السيرفر...</p>
+    <div class="row">
+      <select id="tSubject" class="inp"><option value="">كل المواد</option></select>
+      <select id="tVideos" class="inp"></select>
+    </div>
+    <div id="tPlayer" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="tab-admin" class="hide">
+    <h2>الإدارة</h2>
+    <p class="sub">إضافة مدرسين، ومراجعة المرشحين، وربط الأجزاء بالدروس. محتاج كلمة سر الإدارة.</p>
+    <div class="card">
+      <label class="lbl" for="adminToken">كلمة سر الإدارة</label>
+      <div class="row">
+        <input class="inp" id="adminToken" type="password" placeholder="ADMIN_TOKEN">
+        <button class="btn alt" id="adminCheck">تحقق</button>
+      </div>
+      <p id="adminMsg" class="sub" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h3>ابحث عن قنوات مدرسين</h3>
+      <div class="row">
+        <input class="inp" id="candQuery" placeholder="مثلاً: فيزياء ثانوية عامة">
+        <select class="inp" id="candSubject"><option value="">بدون مادة</option></select>
+        <button class="btn" id="candSearch">ابحث</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>مرشحين بانتظار المراجعة</h3>
+      <div id="candList"><p class="sub">لسه ما اتحملوش</p></div>
+    </div>
+
+    <div class="card">
+      <h3>أجزاء مش مربوطة بدرس</h3>
+      <div id="unplacedList"><p class="sub">لسه ما اتحملوش</p></div>
+    </div>
+
+    <div class="card">
+      <h3>المزامنة</h3>
+      <p class="sub">بتحصل تلقائياً كل فترة. تقدر تعملها دلوقتي لو نزل فيديو جديد.</p>
+      <button class="btn" id="syncNow">زامن دلوقتي</button>
+    </div>
+  </section>
+
+  <!-- QUESTION BANK -->
+  <section id="tab-bank" class="hide">
+    <h2>بنك الأسئلة</h2>
+    <p class="sub" id="bankInfo"></p>
+    <div class="row">
+      <select id="bankSubject" class="inp"></select>
+      <button class="btn" id="bankStart">ابدأ</button>
+    </div>
+    <div id="bankBox" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ZAKI -->
+  <section id="tab-zaki" class="hide">
+    <h2>زكي 🤖</h2>
+    <p class="sub">اسأله عن أي درس، أو اطلب شرح خطوة بخطوة. ردوده هنا محلية وتجريبية.</p>
+    <div class="chat" id="chat"></div>
+    <div class="row">
+      <input class="inp" id="zakiInput" placeholder="اكتب سؤالك...">
+      <button class="btn" id="zakiSend">إرسال</button>
+    </div>
+    <div class="row">
+      <button class="btn alt" id="zakiLast">اشرح آخر سؤال غلطت فيه</button>
+      <button class="btn alt" id="zakiSave">احفظ آخر شرح كملف</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="tab-progress" class="hide">
+    <h2>تقدمي</h2>
+    <p class="sub">إحصائياتك ونقاط الضعف</p>
+    <div class="stats">
+      <div class="stat"><b id="pAns">0</b><span>سؤال اتحل</span></div>
+      <div class="stat"><b id="pAcc">0%</b><span>نسبة الصح</span></div>
+      <div class="stat"><b id="pStreak">0</b><span>يوم متواصل</span></div>
+      <div class="stat"><b id="pPts">0</b><span>نقطة</span></div>
+    </div>
+    <div class="card"><h3>المواد</h3><div id="subjectStats"></div></div>
+    <div class="card"><h3>نقاط الضعف</h3><div id="weak"></div></div>
+  </section>
+
+  <!-- PLACEMENT -->
+  <section id="tab-placement" class="hide">
+    <h2>تحديد المستوى</h2>
+    <p class="sub">6 أسئلة من مواد مختلفة، وبعدها هنحدد أنهي مستوى تبدأ منه</p>
+    <div class="row"><button class="btn" id="placeStart">ابدأ الاختبار</button></div>
+    <div id="placeBox" style="margin-top:16px"></div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="tab-schedule" class="hide">
+    <h2>جدول المذاكرة</h2>
+    <p class="sub">اختار المواد وعدد الساعات، وهنعملك جدول أسبوعي</p>
+    <div class="card">
+      <label class="lbl">المواد</label>
+      <div id="schedSubjects" class="row"></div>
+      <label class="lbl" for="hours">ساعات المذاكرة في اليوم</label>
+      <select id="hours" class="inp">
+        <option value="1">ساعة</option>
+        <option value="2" selected>ساعتين</option>
+        <option value="3">3 ساعات</option>
+        <option value="4">4 ساعات</option>
+      </select>
+      <button class="btn" id="makePlan">اعمل الجدول</button>
+    </div>
+    <div id="planBox"></div>
+  </section>
+
+</main>
+
+<footer>© StudyZone · <a href="https://studyzone.app" style="color:var(--p)">studyzone.app</a></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= DATA ================= */
+  var FREE_PER_DAY = 3;
+  var SUBJECTS = [
+    {
+      id: "arabic", name: "اللغة العربية", icon: "📖",
+      lessons: [
+        {
+          id: "a1", title: "الإعراب: المبتدأ والخبر",
+          steps: ["حدد الجملة وقسّمها لمبتدأ وخبر.", "المبتدأ اسم مرفوع في أول الجملة الاسمية.", "الخبر يكمل معنى المبتدأ، وغالباً بيكون مرفوع.", "علامة الرفع الأصلية هي الضمة."],
+          map: { root: "المبتدأ والخبر", kids: [{ t: "المبتدأ", k: ["اسم", "مرفوع", "أول الجملة"] }, { t: "الخبر", k: ["يكمل المعنى", "مرفوع غالباً"] }] },
+          video: "شرح: المبتدأ والخبر",
+          inVideo: { q: "في جملة «العلمُ نورٌ»، «العلمُ» هنا:", o: ["مبتدأ مرفوع", "خبر مرفوع", "فاعل", "مفعول به"], a: 0, exp: "«العلم» أول الجملة الاسمية، فهو المبتدأ، وعلامة رفعه الضمة." }
+        },
+        {
+          id: "a2", title: "جمع التكسير",
+          steps: ["جمع التكسير بيتغير فيه شكل المفرد.", "مثال: كتاب ← كتب.", "معظم جموع التكسير لا تُجمع بالواو والنون.", "راجع أوزان جموع التكسير الشائعة."],
+          map: { root: "جمع التكسير", kids: [{ t: "تغيير الشكل", k: ["كتاب ← كتب"] }, { t: "ليس جمع مذكر سالم", k: ["مسلمون ← جمع مذكر سالم"] }] },
+          video: "شرح: جمع التكسير",
+          inVideo: { q: "أي الكلمات التالية جمع تكسير؟", o: ["مسلمون", "كتب", "معلمات", "مهندسون"], a: 1, exp: "«كتب» جمع تكسير لأن شكل المفرد «كتاب» اتغير." }
+        }
+      ],
+      bank: [
+        { q: "أي الكلمات التالية جمع مذكر سالم؟", o: ["مسلمون", "كتب", "أقلام", "بيوت"], a: 0, exp: "«مسلمون» جمع مذكر سالم بإضافة واو ونون." },
+        { q: "ما نوع الاستعارة في «رأيت أسداً يقاتل»؟", o: ["تصريحية", "مكنية", "تمثيلية", "لا توجد"], a: 0, exp: "الاستعارة التصريحية بتذكر المشبه به صراحةً، وهنا «أسد» بيتشبه بيه الرجل الشجاع." }
+      ]
+    },
+    {
+      id: "math", name: "الرياضيات", icon: "➗",
+      lessons: [
+        {
+          id: "m1", title: "المشتقة",
+          steps: ["المشتقة بتقيس معدل تغير الدالة.", "قاعدة القوة: مشتقة س^n = n × س^(n-1).", "مشتقة الثابت = صفر.", "طبّق القاعدة على كل حد."],
+          map: { root: "المشتقة", kids: [{ t: "قاعدة القوة", k: ["س^n ← n·س^(n-1)"] }, { t: "الثابت", k: ["مشتقته = 0"] }] },
+          video: "شرح: المشتقة",
+          inVideo: { q: "مشتقة س² هي:", o: ["س", "2س", "2", "س²"], a: 1, exp: "بقاعدة القوة: 2 × س^(2-1) = 2س." }
+        },
+        {
+          id: "m2", title: "التكامل",
+          steps: ["التكامل عكس التفاضل.", "∫ س^n dس = س^(n+1) / (n+1) + ث.", "لا تنسى ثابت التكامل ث.", "راجع الحدود واحد واحد."],
+          map: { root: "التكامل", kids: [{ t: "قاعدة القوة", k: ["نرفع الأس ونقسم"] }, { t: "ثابت التكامل", k: ["+ ث"] }] },
+          video: "شرح: التكامل",
+          inVideo: { q: "∫ 2س dس =", o: ["س² + ث", "2س² + ث", "س + ث", "2 + ث"], a: 0, exp: "نرفع الأس: 2س^(1+1)/2 = س²، وتضيف ث." }
+        }
+      ],
+      bank: [
+        { q: "قيمة 5! هي:", o: ["60", "120", "24", "100"], a: 1, exp: "5! = 5×4×3×2×1 = 120." },
+        { q: "مشتقة س³ هي:", o: ["3س²", "س²", "3س", "س³"], a: 0, exp: "بقاعدة القوة: 3 × س^(3-1) = 3س²." }
+      ]
+    },
+    {
+      id: "physics", name: "الفيزياء", icon: "⚛️",
+      lessons: [
+        {
+          id: "p1", title: "قانون أوم",
+          steps: ["قانون أوم: الجهد = التيار × المقاومة.", "V = I × R.", "لو عرفت أي اتنين تقدر تحسب التالت.", "وحدات: فولت، أمبير، أوم."],
+          map: { root: "قانون أوم", kids: [{ t: "V", k: ["الجهد (فولت)"] }, { t: "I", k: ["التيار (أمبير)"] }, { t: "R", k: ["المقاومة (أوم)"] }] },
+          video: "شرح: قانون أوم",
+          inVideo: { q: "قانون أوم ينص على أن:", o: ["V = I × R", "V = I / R", "P = V × I", "F = m × a"], a: 0, exp: "الجهد يساوي التيار مضروب في المقاومة." }
+        },
+        {
+          id: "p2", title: "القوة والحركة",
+          steps: ["قانون نيوتن الثاني: القوة = الكتلة × العجلة.", "F = m × a.", "وحدة القوة النيوتن.", "الكتلة بالكيلوجرام والعجلة بالمتر/ث² تطلع القوة بالنيوتن."],
+          map: { root: "القوة والحركة", kids: [{ t: "F = m × a", k: ["القوة (نيوتن)"] }] },
+          video: "شرح: القوة والحركة",
+          inVideo: { q: "وحدة قياس القوة في النظام الدولي:", o: ["الجول", "النيوتن", "الواط", "الأمبير"], a: 1, exp: "القوة بتتقاس بالنيوتن." }
+        }
+      ],
+      bank: [
+        { q: "سرعة الضوء في الفراغ تقريباً:", o: ["3×10⁸ م/ث", "3×10⁶ م/ث", "340 م/ث", "10⁵ م/ث"], a: 0, exp: "سرعة الضوء حوالي 3 × 10⁸ متر في الثانية." },
+        { q: "الشغل يساوي:", o: ["القوة × الإزاحة", "الكتلة × السرعة", "الشحنة × الزمن", "القوة / الزمن"], a: 0, exp: "الشغل = القوة × الإزاحة في اتجاه القوة." }
+      ]
+    },
+    {
+      id: "chem", name: "الكيمياء", icon: "🧪",
+      lessons: [
+        {
+          id: "c1", title: "الروابط الكيميائية",
+          steps: ["الرابطة الأيونية: انتقال إلكترونات.", "الرابطة التساهمية: مشاركة إلكترونات.", "الفلزات مع اللافلزات غالباً أيونية.", "اللافلزات مع بعض غالباً تساهمية."],
+          map: { root: "الروابط", kids: [{ t: "أيونية", k: ["انتقال إلكترونات"] }, { t: "تساهمية", k: ["مشاركة إلكترونات"] }] },
+          video: "شرح: الروابط الكيميائية",
+          inVideo: { q: "الرابطة اللي فيها مشاركة إلكترونات تسمى:", o: ["أيونية", "تساهمية", "فلزية", "هيدروجينية"], a: 1, exp: "الرابطة التساهمية فيها مشاركة إلكترونات بين الذرات." }
+        },
+        {
+          id: "c2", title: "الاتزان الكيميائي",
+          steps: ["التفاعل المتزن بيحصل في الاتجاهين.", "عند الاتزان سرعة التفاعل الأمامي = العكسي.", "ضغط أو تغيير حرارة بيزيح الاتزان.", "مبدأ لوشاتلييه بيفسر ده."],
+          map: { root: "الاتزان", kids: [{ t: "الاتجاهين", k: ["أمامي = عكسي"] }, { t: "لوشاتلييه", k: ["التغيير بيزيح الاتزان"] }] },
+          video: "شرح: الاتزان الكيميائي",
+          inVideo: { q: "عند الاتزان الكيميائي:", o: ["يتوقف التفاعل تماماً", "سرعة الأمامي = سرعة العكسي", "تتوقف المواد المتفاعلة", "الحرارة صفر"], a: 1, exp: "الاتزان معناه تساوي سرعة التفاعلين، مش توقفهم." }
+        }
+      ],
+      bank: [
+        { q: "العدد الذري للكربون هو:", o: ["6", "8", "12", "14"], a: 0, exp: "الكربون عدده الذري 6." },
+        { q: "pH المحلول المتعادل عند 25°م:", o: ["0", "7", "14", "1"], a: 1, exp: "المحلول المتعادل pH = 7." }
+      ]
+    }
+  ];
+
+  /* ================= STORAGE ================= */
+  var KEY = "studyzone_v2";
+  var state = load();
+  function load() {
+    var def = { points: 0, days: [], answered: {}, correct: {}, daily: {}, level: null, lastExp: null, lastLesson: null };
+    try { return Object.assign(def, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { return def; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function touchDay() {
+    var t = today();
+    if (state.days.indexOf(t) === -1) { state.days.push(t); state.days.sort(); save(); }
+  }
+  function streak() {
+    var n = 0, d = new Date();
+    var set = {}; state.days.forEach(function (x) { set[x] = 1; });
+    while (set[d.toISOString().slice(0, 10)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function addPts(n) { state.points += n; save(); refreshChips(); }
+  function record(subId, ok) {
+    if (!subId) return;
+    state.answered[subId] = (state.answered[subId] || 0) + 1;
+    if (ok) state.correct[subId] = (state.correct[subId] || 0) + 1;
+    save();
+  }
+  function dailyUsed() { return state.daily[today()] || 0; }
+  function useDaily() { state.daily[today()] = dailyUsed() + 1; save(); }
+
+  /* ================= HELPERS ================= */
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function toast(t) {
+    var el = $("#toast"); el.textContent = t; el.classList.add("show");
+    setTimeout(function () { el.classList.remove("show"); }, 1800);
+  }
+  function subById(id) { return SUBJECTS.filter(function (s) { return s.id === id; })[0]; }
+  function findLesson(id) {
+    var found = null;
+    SUBJECTS.forEach(function (s) { s.lessons.forEach(function (l) { if (l.id === id) found = { s: s, l: l }; }); });
+    return found;
+  }
+  function refreshChips() {
+    $("#pts").textContent = state.points;
+    $("#streak").textContent = streak();
+  }
+
+  /* ================= TABS ================= */
+  function show(tab) {
+    $$("main > section").forEach(function (s) { s.classList.toggle("hide", s.id !== "tab-" + tab); });
+    $$("#nav button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); });
+    if (tab === "progress") renderProgress();
+    if (tab === "home") renderHome();
+    if (tab === "teachers") loadSubjects();
+    if (tab === "admin") { loadCurriculum().catch(function () {}); if (adminToken) loadAdminLists(); }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("#nav").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tab]"); if (b) show(b.dataset.tab);
+  });
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]"); if (g) show(g.dataset.go);
+  });
+
+  /* ================= HOME ================= */
+  function renderHome() {
+    var used = dailyUsed();
+    $("#dailyInfo").textContent = "استخدمت " + Math.min(used, FREE_PER_DAY) + " من " + FREE_PER_DAY + " أسئلة مجانية النهارده";
+    $("#dailyBar").style.width = Math.min(100, used / FREE_PER_DAY * 100) + "%";
+  }
+
+  /* ================= LESSONS ================= */
+  var currentSubject = SUBJECTS[0].id;
+  var inVideoState = null;
+  function renderPills() {
+    $("#subjectPills").innerHTML = SUBJECTS.map(function (s) {
+      return '<button class="btn ' + (s.id === currentSubject ? "" : "alt") + '" data-pill="' + s.id + '">' + s.icon + " " + esc(s.name) + '</button>';
+    }).join("");
+  }
+  function renderLessons() {
+    var s = subById(currentSubject);
+    $("#lessonList").innerHTML = s.lessons.map(function (l) {
+      return '<div class="card"><div class="ic">🎬</div><h3>' + esc(l.title) + '</h3>' +
+        '<p>' + l.steps.length + ' خطوات · سؤال داخل الفيديو</p>' +
+        '<button class="btn" data-lesson="' + l.id + '">ادخل الدرس</button></div>';
+    }).join("");
+  }
+  $("#subjectPills").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pill]"); if (!b) return;
+    currentSubject = b.dataset.pill;
+    $("#lessonView").classList.add("hide");
+    renderPills(); renderLessons();
+  });
+  $("#lessonList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lesson]"); if (b) openLesson(b.dataset.lesson);
+  });
+  function openLesson(id) {
+    var f = findLesson(id); if (!f) return;
+    var l = f.l;
+    touchDay();
+    state.lastLesson = id; save();
+    var view = $("#lessonView");
+    view.classList.remove("hide");
+    view.innerHTML =
+      '<div class="card"><h2>' + esc(l.title) + '</h2><p class="sub">' + esc(f.s.name) + '</p>' +
+      '<div class="video"><div class="play">▶</div><div>' + esc(l.video) + '</div><div style="font-size:12px;opacity:.7">(فيديو تجريبي، مش مرفوع هنا)</div></div>' +
+      '<h3>الخطوات الأساسية</h3><ol class="steps">' + l.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol>' +
+      '<h3 style="margin-top:16px">خريطة ذهنية</h3>' + mindMap(l.map) +
+      '<div class="row"><button class="btn" data-vidq="1">كمّل الفيديو (سؤال داخل الفيديو)</button>' +
+      '<button class="btn alt" data-explain="' + l.id + '">🤖 اشرح بزكي</button>' +
+      '<button class="btn alt" data-read="' + l.id + '">🔊 اقرا بصوت عالي</button></div>' +
+      '<div id="vidBox"></div></div>';
+    view.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function mindMap(m) {
+    return '<div class="tree"><div class="node root">' + esc(m.root) + '</div><div class="kids">' +
+      m.kids.map(function (k) {
+        return '<div class="tree" style="margin:0"><div class="node">' + esc(k.t) + '</div>' +
+          (k.k && k.k.length ? '<div class="kids">' + k.k.map(function (x) { return '<div class="node" style="font-size:12px;background:#fff;border:1px solid #DDE0F2">' + esc(x) + '</div>'; }).join("") + '</div>' : "") +
+          '</div>';
+      }).join("") + '</div></div>';
+  }
+  $("#lessonView").addEventListener("click", function (e) {
+    var ex = e.target.closest("[data-explain]");
+    if (ex) { var f = findLesson(ex.dataset.explain); show("zaki"); askZaki("اشرح لي " + f.l.title); return; }
+    var rd = e.target.closest("[data-read]");
+    if (rd) { var g = findLesson(rd.dataset.read); speak(g.l.steps.join(". ")); return; }
+    var vq = e.target.closest("[data-vidq]");
+    if (vq) { startInVideo(); return; }
+    var b = e.target.closest("[data-vk]");
+    if (b && inVideoState && !inVideoState.done) answerInVideo(b);
+  });
+  function startInVideo() {
+    var f = findLesson(state.lastLesson); if (!f) return;
+    var q = f.l.inVideo;
+    inVideoState = { q: q, sid: f.s.id, done: false };
+    $("#vidBox").innerHTML = '<div class="q" style="margin-top:14px"><h3>⏸ الفيديو وقف عند سؤال</h3><p class="sub">' + esc(q.q) + '</p>' +
+      q.o.map(function (o, k) { return '<button class="opt" data-vk="' + k + '">' + esc(o) + '</button>'; }).join("") +
+      '<div class="fb" id="vfb"></div></div>';
+  }
+  function answerInVideo(b) {
+    inVideoState.done = true;
+    var k = +b.dataset.vk, q = inVideoState.q, ok = k === q.a;
+    $$("[data-vk]").forEach(function (x, i) { x.disabled = true; if (i === q.a) x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    record(inVideoState.sid, ok);
+    if (ok) addPts(5);
+    var fb = $("#vfb");
+    fb.style.color = ok ? "var(--ok)" : "var(--bad)";
+    fb.textContent = (ok ? "صح! +5 نقط. " : "غلط. ") + q.exp;
+    state.lastExp = { q: q.q, text: q.exp }; save();
+  }
+
+  /* ================= QUESTION ENGINE ================= */
+  // items: [{q,o,a,exp,subject?}], opts: {onDone(score,total), onAgain(), countDaily}
+  function runQuestions(box, list, opts) {
+    var i = 0, score = 0;
+    function render() {
+      if (i >= list.length) {
+        box.innerHTML = '<div class="q"><h3>خلصت 🎉</h3><p class="sub">نتيجتك: ' + score + ' من ' + list.length + '</p>' +
+          '<button class="btn" id="qAgain">ابدأ تاني</button></div>';
+        var again = box.querySelector("#qAgain");
+        if (again) again.onclick = opts.onAgain;
+        if (opts.onDone) opts.onDone(score, list.length);
+        return;
+      }
+      var item = list[i];
+      box.innerHTML = '<div class="q"><h3>سؤال ' + (i + 1) + ' من ' + list.length + ': ' + esc(item.q) + '</h3>' +
+        item.o.map(function (o, k) { return '<button class="opt" data-qk="' + k + '">' + esc(o) + '</button>'; }).join("") +
+        '<div class="fb" id="qfb"></div></div>';
+    }
+    box.onclick = function (e) {
+      var b = e.target.closest("[data-qk]"); if (!b || i >= list.length) return;
+      var item = list[i], k = +b.dataset.qk, ok = k === item.a;
+      $$("[data-qk]").forEach(function (x, idx) { x.disabled = true; if (idx === item.a) x.classList.add("right"); });
+      if (!ok) b.classList.add("wrong");
+      if (ok) score++;
+      record(item.subject, ok);
+      if (opts.countDaily) useDaily();
+      if (ok) addPts(10);
+      state.lastExp = { q: item.q, text: item.exp }; save();
+      var fb = $("#qfb");
+      fb.style.color = ok ? "var(--ok)" : "var(--bad)";
+      fb.textContent = (ok ? "صح! +10 نقط. " : "غلط. ") + item.exp;
+      setTimeout(function () { i++; render(); }, 1800);
+    };
+    render();
+  }
+
+  /* ================= BANK ================= */
+  function renderBankSelect() {
+    $("#bankSubject").innerHTML = SUBJECTS.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join("");
+    $("#bankInfo").textContent = "الأسئلة المجانية: " + FREE_PER_DAY + " في اليوم. الباقي بيتفتح بالاشتراك.";
+  }
+  $("#bankStart").addEventListener("click", function () {
+    touchDay();
+    var sid = $("#bankSubject").value, s = subById(sid);
+    var box = $("#bankBox");
+    if (dailyUsed() >= FREE_PER_DAY) {
+      box.innerHTML = '<div class="lock"><h3>وصلت لحد أسئلة اليوم المجانية 🔒</h3><p class="sub">بكرة تقدر تحل تاني، أو اشترك عشان تفتح بنك الأسئلة كامل وامتحانات تجريبية.</p><button class="btn warn" id="subBtn">شوف الاشتراكات</button></div>';
+      $("#subBtn").onclick = function () { toast("نسخة تجريبية: الاشتراك مش متاح هنا"); };
+      return;
+    }
+    var remain = FREE_PER_DAY - dailyUsed();
+    var list = s.bank.slice(0, remain).map(function (q) { return Object.assign({ subject: sid }, q); });
+    runQuestions(box, list, {
+      countDaily: true,
+      onAgain: function () { $("#bankStart").click(); }
+    });
+  });
+
+  /* ================= PLACEMENT ================= */
+  $("#placeStart").addEventListener("click", function () {
+    touchDay();
+    var list = SUBJECTS.map(function (s) { return Object.assign({ subject: s.id }, s.bank[0]); });
+    var box = $("#placeBox");
+    runQuestions(box, list, {
+      onAgain: function () { $("#placeStart").click(); },
+      onDone: function (sc, total) {
+        var ratio = sc / total;
+        state.level = ratio >= .75 ? "متقدم" : ratio >= .45 ? "متوسط" : "مبتدئ";
+        save(); refreshChips();
+        box.insertAdjacentHTML("beforeend", '<div class="card"><h3>النتيجة</h3><p style="color:var(--tx)">مستواك: <b>' +
+          esc(state.level) + '</b>. ابدأ بالدروس وركّز على المواد اللي نسبة الصح فيها أقل من تبويب «تقدمي».</p></div>');
+      }
+    });
+  });
+
+  /* ================= PROGRESS ================= */
+  function renderProgress() {
+    var totalA = 0, totalC = 0;
+    SUBJECTS.forEach(function (s) { totalA += state.answered[s.id] || 0; totalC += state.correct[s.id] || 0; });
+    $("#pAns").textContent = totalA;
+    $("#pAcc").textContent = (totalA ? Math.round(totalC / totalA * 100) : 0) + "%";
+    $("#pStreak").textContent = streak();
+    $("#pPts").textContent = state.points;
+    $("#subjectStats").innerHTML = SUBJECTS.map(function (s) {
+      var a = state.answered[s.id] || 0, c = state.correct[s.id] || 0;
+      var pct = a ? Math.round(c / a * 100) : 0;
+      return '<div style="margin:10px 0"><b>' + s.icon + ' ' + esc(s.name) + '</b> <span class="sub" style="margin:0">' + c + '/' + a + ' (' + pct + '%)</span>' +
+        '<div class="bar2"><i style="width:' + pct + '%"></i></div></div>';
+    }).join("");
+    var weak = SUBJECTS.filter(function (s) { return (state.answered[s.id] || 0) > 0; })
+      .map(function (s) { return { s: s, pct: (state.correct[s.id] || 0) / state.answered[s.id] }; })
+      .sort(function (a, b) { return a.pct - b.pct; });
+    var html = weak.length
+      ? weak.slice(0, 2).map(function (w) { return '<p style="color:var(--tx)">🔸 <b>' + esc(w.s.name) + '</b>: ركّز عليها أكتر</p>'; }).join("")
+      : '<p>حل شوية أسئلة عشان نعرف نقاط ضعفك.</p>';
+    if (state.level) html += '<p style="color:var(--tx);margin-top:8px">مستواك: <b>' + esc(state.level) + '</b></p>';
+    $("#weak").innerHTML = html;
+  }
+
+  /* ================= ZAKI ================= */
+  var chat = $("#chat");
+  function speak(text) {
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-EG";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { toast("القراءة الصوتية مش متاحة في المتصفح ده"); }
+  }
+  function addMsg(text, who) {
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    if (who === "zk") {
+      var t = document.createElement("div"); t.className = "tools";
+      var b = document.createElement("button"); b.textContent = "🔊 اسمع";
+      b.onclick = function () { speak(text); };
+      t.appendChild(b); d.appendChild(t);
+    }
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function zakiReply(t) {
+    var s = t.toLowerCase();
+    if (state.lastExp && /آخر|اخر|غلطت/.test(s)) {
+      return "شرح «" + state.lastExp.q + "»:\n" + state.lastExp.text;
+    }
+    var lesson = null;
+    SUBJECTS.forEach(function (sub) {
+      sub.lessons.forEach(function (l) {
+        var key = l.title.split(":")[0].split(" ")[0];
+        if (!lesson && s.indexOf(key) !== -1) lesson = l;
+      });
+    });
+    if (lesson && /اشرح|شرح|خطوة|ازاي|إزاي/.test(s)) {
+      return "تمام، ده شرح «" + lesson.title + "» خطوة بخطوة:\n" + lesson.steps.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n");
+    }
+    if (/مرحب|اهلا|أهلا|هاي|hi|hello/.test(s)) return "أهلاً! أنا زكي، اسألني عن أي درس، أو اطلب شرح خطوة بخطوة.";
+    if (/جدول|خطة|مذاكر/.test(s)) return "تقدر تعمل جدول مذاكرة من تبويب «جدول المذاكرة».";
+    if (/كويز|امتحان|اختبار|بنك/.test(s)) return "جرّب بنك الأسئلة، أو تحديد المستوى لو عايز تعرف تبدأ منين.";
+    if (/فيزياء/.test(s)) return "في الفيزياء ابدأ بقانون أوم V = I × R، وبعدين قانون نيوتن F = m × a.";
+    if (/كيمياء/.test(s)) return "في الكيمياء ابدأ بالروابط الكيميائية، وبعدها الاتزان.";
+    if (/رياض|مشتق|تكامل/.test(s)) return "في الرياضيات افهم القاعدة الأساسية الأول، وبعدين حل مسائل كتير.";
+    if (/عربي|اعراب|إعراب|نحو/.test(s)) return "للإعراب ابدأ بتحديد المبتدأ والخبر في كل جملة.";
+    if (/شكر/.test(s)) return "العفو! كمّل كده 💪";
+    return "سؤال حلو. أنا زكي التجريبي، وردودي محدودة. جرب تسألني عن مادة أو درس، أو اطلب شرح آخر سؤال غلطت فيه.";
+  }
+  function askZaki(text) {
+    addMsg(text, "me");
+    setTimeout(function () { addMsg(zakiReply(text), "zk"); }, 300);
+  }
+  $("#zakiSend").addEventListener("click", function () {
+    var v = $("#zakiInput").value.trim(); if (!v) return;
+    $("#zakiInput").value = ""; askZaki(v);
+  });
+  $("#zakiInput").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#zakiSend").click(); });
+  $("#zakiLast").addEventListener("click", function () {
+    if (!state.lastExp) { toast("لسه ما جاوبتش على أي سؤال"); return; }
+    askZaki("اشرح لي آخر سؤال غلطت فيه");
+  });
+  $("#zakiSave").addEventListener("click", function () {
+    if (!state.lastExp) { toast("مفيش شرح محفوظ لسه"); return; }
+    var txt = "StudyZone - شرح\n\nالسؤال: " + state.lastExp.q + "\n\nالشرح: " + state.lastExp.text + "\n";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+    a.download = "studyzone-explanation.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("اتحفظ الشرح كملف نصي");
+  });
+  addMsg("أهلاً! أنا زكي 👋 اسألني عن أي درس، أو اطلب شرح خطوة بخطوة.", "zk");
+
+  /* ================= SCHEDULE ================= */
+  var DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  function renderSchedSubjects() {
+    $("#schedSubjects").innerHTML = SUBJECTS.map(function (s, i) {
+      return '<label class="card" style="margin:0;padding:8px 12px;display:inline-flex;gap:6px;align-items:center;cursor:pointer">' +
+        '<input type="checkbox" value="' + s.id + '" ' + (i < 2 ? "checked" : "") + '> ' + esc(s.name) + '</label>';
+    }).join("");
+  }
+  $("#makePlan").addEventListener("click", function () {
+    var picked = $$("#schedSubjects input:checked").map(function (i) { return subById(i.value); });
+    if (!picked.length) { toast("اختار مادة واحدة على الأقل"); return; }
+    var hours = $("#hours").value;
+    var rows = DAYS.map(function (d, i) {
+      var s = picked[i % picked.length];
+      return '<li><b>' + d + ':</b> ' + esc(s.name) + ' - ' + hours + ' ساعة</li>';
+    }).join("");
+    $("#planBox").innerHTML = '<div class="card"><h3>جدولك الأسبوعي</h3><ul style="padding-inline-start:20px">' + rows +
+      '</ul><p class="sub" style="margin:10px 0 0">مراجعة 15 دقيقة قبل النوم بتفرق كتير.</p></div>';
+    addPts(5);
+  });
+
+  /* ================= LIVE VIDEOS FROM API ================= */
+  var API = (new URLSearchParams(location.search).get("api")) || "/api";
+  var apiOK = false;
+  function api(path) {
+    return fetch(API + path, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function loadSubjects() {
+    api("/teachers").then(function (teachers) {
+      apiOK = true;
+      var subs = {};
+      teachers.forEach(function (t) { if (t.subject) subs[t.subject] = true; });
+      $("#tSubject").innerHTML = '<option value="">كل المواد</option>' +
+        Object.keys(subs).map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join("");
+      $("#apiStatus").textContent = "متصل بالسيرفر · " + teachers.length + " مدرس";
+      loadVideos();
+    }).catch(function () {
+      apiOK = false;
+      $("#apiStatus").textContent = "السيرفر مش متاح. شغّل studyzone_backend.py، أو استخدم الدروس التجريبية.";
+    });
+  }
+  function loadVideos() {
+    var sub = $("#tSubject").value;
+    api("/videos" + (sub ? "?subject=" + encodeURIComponent(sub) : "")).then(function (vids) {
+      $("#tVideos").innerHTML = vids.length
+        ? vids.map(function (v) { return '<option value="' + esc(v.id) + '">' + esc(v.title) + ' · ' + esc(v.teacher) + '</option>'; }).join("")
+        : '<option value="">مفيش فيديوهات للمادة دي</option>';
+      if (vids.length) showVideo(vids[0].id); else $("#tPlayer").innerHTML = "";
+    }).catch(function () { toast("تعذّر تحميل الفيديوهات"); });
+  }
+  function showVideo(id) {
+    api("/videos/" + encodeURIComponent(id)).then(function (v) {
+      var embed = /^[A-Za-z0-9_-]{11}$/.test(v.id)
+        ? '<div class="video" style="padding:0;overflow:hidden"><iframe style="width:100%;height:100%;border:0" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '"></iframe></div>'
+        : '<div class="video"><div class="play">▶</div><div>' + esc(v.title) + '</div><div style="font-size:12px;opacity:.7">(ID تجريبي، مش فيديو يوتيوب حقيقي)</div></div>';
+      $("#tPlayer").innerHTML = '<div class="card"><h3>' + esc(v.title) + '</h3>' + embed +
+        '<h3 style="margin-top:12px">الأجزاء</h3><ol class="steps">' +
+        v.segments.map(function (s) {
+          return '<li><button class="btn alt" style="margin:0 0 0 8px;padding:4px 10px" data-seek="' + s.start_s + '">' + fmt(s.start_s) + '</button>' + esc(s.title) + '</li>';
+        }).join("") + '</ol></div>';
+      $("#tPlayer").dataset.vid = v.id;
+    }).catch(function () { toast("تعذّر تحميل الفيديو"); });
+  }
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+  $("#tSubject").addEventListener("change", loadVideos);
+  $("#tVideos").addEventListener("change", function () { showVideo(this.value); });
+  $("#tPlayer").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-seek]"); if (!b) return;
+    var f = this.querySelector("iframe");
+    var id = this.dataset.vid;
+    if (f && /^[A-Za-z0-9_-]{11}$/.test(id)) f.src = "https://www.youtube-nocookie.com/embed/" + id + "?start=" + b.dataset.seek + "&autoplay=1";
+    else toast("الوقت: " + b.textContent);
+  });
+
+  /* ================= ADMIN ================= */
+  var adminToken = "";
+  function adminFetch(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ "X-Admin-Token": adminToken }, opts.headers || {});
+    return fetch(API + path, opts).then(function (r) {
+      return r.json().then(function (body) {
+        if (!r.ok) throw new Error(body.error || ("HTTP " + r.status));
+        return body;
+      });
+    });
+  }
+  function setAdminMsg(t, ok) {
+    var el = $("#adminMsg"); el.textContent = t; el.style.color = ok ? "var(--ok)" : "var(--bad)";
+  }
+  function loadAdminLists() {
+    adminFetch("/candidates?status=pending").then(function (rows) {
+      $("#candList").innerHTML = rows.length ? rows.map(function (c) {
+        return '<div class="q"><h3>' + esc(c.name) + '</h3><p class="sub">' + esc((c.description || "").slice(0, 140)) + '</p>' +
+          '<div class="row"><button class="btn" data-approve="' + esc(c.channel_id) + '" data-subject="' + esc(c.subject || "") + '">وافق</button>' +
+          '<button class="btn alt" data-reject="' + esc(c.channel_id) + '">ارفض</button></div></div>';
+      }).join("") : '<p class="sub">مفيش مرشحين دلوقتي</p>';
+    }).catch(function (e) { $("#candList").innerHTML = '<p class="sub">' + esc(e.message) + '</p>'; });
+
+    adminFetch("/unplaced").then(function (rows) {
+      $("#unplacedList").innerHTML = rows.length ? rows.map(function (u) {
+        return '<div class="q"><h3>' + esc(u.title) + '</h3><p class="sub">من: ' + esc(u.video_title) + ' · ' + fmt(u.start_s) + ' - ' + fmt(u.end_s) + '</p>' +
+          '<div class="row"><select class="inp" data-lessonpick="' + u.segment_id + '">' + lessonOptions() + '</select>' +
+          '<button class="btn" data-place="' + u.segment_id + '">اربط</button></div></div>';
+      }).join("") : '<p class="sub">كل الأجزاء مربوطة</p>';
+    }).catch(function (e) { $("#unplacedList").innerHTML = '<p class="sub">' + esc(e.message) + '</p>'; });
+  }
+  var lessonsCache = null;
+  function lessonOptions() {
+    if (!lessonsCache) return '<option value="">حمّل المنهج الأول</option>';
+    var out = "";
+    lessonsCache.forEach(function (s) {
+      s.chapters.forEach(function (c) {
+        out += '<optgroup label="' + esc(s.name) + ' · ' + esc(c.title) + '">';
+        c.lessons.forEach(function (l) { out += '<option value="' + esc(l.id) + '">' + esc(l.title) + '</option>'; });
+        out += '</optgroup>';
+      });
+    });
+    return out;
+  }
+  function loadCurriculum() {
+    return api("/curriculum").then(function (tree) {
+      lessonsCache = tree;
+      $("#candSubject").innerHTML = '<option value="">بدون مادة</option>' +
+        tree.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join("");
+    });
+  }
+  $("#adminCheck").addEventListener("click", function () {
+    adminToken = $("#adminToken").value.trim();
+    adminFetch("/candidates?status=pending").then(function () {
+      setAdminMsg("تمام، الكلمة صح", true);
+      loadAdminLists();
+    }).catch(function (e) { setAdminMsg("الكلمة غلط أو السيرفر مش متاح: " + e.message, false); });
+  });
+  $("#candSearch").addEventListener("click", function () {
+    var q = $("#candQuery").value.trim();
+    if (!q) { toast("اكتب كلمات البحث"); return; }
+    var sub = $("#candSubject").value;
+    adminFetch("/candidates/search?q=" + encodeURIComponent(q) + (sub ? "&subject=" + encodeURIComponent(sub) : ""), { method: "POST" })
+      .then(function (r) { toast("اتضاف " + r.added + " مرشح جديد"); loadAdminLists(); })
+      .catch(function (e) { toast("البحث فشل: " + e.message); });
+  });
+  $("#tab-admin").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-approve]");
+    if (a) {
+      var sub = a.dataset.subject || prompt("المادة (physics / math / ...)?") || "";
+      adminFetch("/candidates/" + encodeURIComponent(a.dataset.approve) + "/approve?subject=" + encodeURIComponent(sub), { method: "POST" })
+        .then(function (r) { toast("اتوافق، اتسحب " + r.new_videos + " فيديو"); loadAdminLists(); })
+        .catch(function (err) { toast("فشل: " + err.message); });
+      return;
+    }
+    var rj = e.target.closest("[data-reject]");
+    if (rj) {
+      adminFetch("/candidates/" + encodeURIComponent(rj.dataset.reject) + "/reject", { method: "POST" })
+        .then(function () { toast("اترفضت"); loadAdminLists(); })
+        .catch(function (err) { toast("فشل: " + err.message); });
+      return;
+    }
+    var pl = e.target.closest("[data-place]");
+    if (pl) {
+      var seg = pl.dataset.place;
+      var lesson = document.querySelector('[data-lessonpick="' + seg + '"]').value;
+      if (!lesson) { toast("اختار الدرس الأول"); return; }
+      adminFetch("/placement?segment=" + encodeURIComponent(seg) + "&lesson=" + encodeURIComponent(lesson), { method: "POST" })
+        .then(function () { toast("اتربط"); loadAdminLists(); })
+        .catch(function (err) { toast("فشل: " + err.message); });
+    }
+  });
+  $("#syncNow").addEventListener("click", function () {
+    adminFetch("/sync", { method: "POST" })
+      .then(function (r) { toast("المزامنة خلصت، فيديوهات جديدة: " + r.new_videos); loadAdminLists(); })
+      .catch(function (err) { toast("فشلت المزامنة: " + err.message); });
+  });
+
+  /* ================= INIT ================= */
+  renderPills(); renderLessons(); renderBankSelect(); renderSchedSubjects();
+  touchDay(); refreshChips(); renderHome();
+  show("home");
+  loadSubjects();
+  loadCurriculum().catch(function () {});
+})();
+</script>
+</body>
+</html>
